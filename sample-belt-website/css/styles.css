@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f7f7f7;
+    color: #162938;
+}
+
+/* Header / top bar */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px; /* same spacing as original */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent; /* almost invisible */
+    z-index: 99;
+}
+
+.logo {
+    font-size: 2em; /* like original */
+    color: #fff;
+    user-select: none;
+}
+
+/* navigation links with flashing underline on hover (white text) */
+.navigation a {
+    position: relative;
+    font-size: 1.1em;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+}
+
+.navigation a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+
+.navigation a:hover::after {
+    transform-origin: left;
+    transform: scaleX(1);
+}
+
+/* active nav link (when clicked) */
+.navigation a.active {
+    color: #ffffff;
+}
+
+/* keep login button hidden (not used) */
+.navigation .btnLogin-popup {
+    display: none;
+}
+
+/* Background classes for each name
+   - PNG files should be placed next to index.html:
+     c:\Users\Steph\Documents\Sample-Belt-Websites\sample-belt-website\jintoura.png
+     c:\Users\Steph\Documents\Sample-Belt-Websites\sample-belt-website\loupe.png
+     c:\Users\Steph\Documents\Sample-Belt-Websites\sample-belt-website\daily-rehearsal.png
+   - CSS is in css/ so use ../ to reach them.
+*/
+body.bg-jintoura {
+    background: url('../jintoura.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+body.bg-loupe {
+    background: url('../loupe.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+body.bg-dailyrehearsal {
+    /* file is named daily_rehearsal.png (placed next to index.html) */
+    background: url('../daily_rehearsal.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* fallback/clear class */
+body.bg-clear {
+    background: #f7f7f7;
+}
+
+/* hide_on_hide class */
+body.bg-hideonhide {
+    /* hide_on_hide.png is placed next to index.html, so from css/ go up one level */
+    background: url('../hide_on_hide.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Page content area */
+.container {
+    padding: 140px 40px 40px; /* leave space for fixed header */
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.name-display {
+    font-size: 2rem;
+    margin-top: 20px;
+    color: #162938;
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(22,41,56,0.08);
+}
+
+/* responsive */
+@media (max-width: 640px) {
+    header { padding: 16px; }
+    .navigation a { margin-left: 18px; font-size: .95rem; }
+    .container { padding: 120px 16px 16px; }
+}

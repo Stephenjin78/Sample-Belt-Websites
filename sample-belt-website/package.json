@@ -1,0 +1,20 @@
+{
+  "name": "sample-belt-website",
+  "version": "1.0.0",
+  "description": "A sample website for showcasing belt names.",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server"
+  },
+  "keywords": [
+    "belt",
+    "website",
+    "showcase"
+  ],
+  "author": "Your Name",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}
